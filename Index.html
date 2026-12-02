@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Petualangan Seru Bersama - Media Pembelajaran TK A</title>
+  <style>
+    /* ==========================================================================
+       1. CSS VARIABLES & RESET (RAMAH ANAK TK A: CERAH, BESAR, KONTRAS TINGGI)
+       ========================================================================== */
+    :root {
+      --bg-sky: #E0F2FE;
+      --bg-card: #FFFFFF;
+      --primary: #FF6B35;
+      --primary-dark: #D94E1F;
+      --secondary: #3B82F6;
+      --secondary-dark: #1D4ED8;
+      --success: #10B981;
+      --success-dark: #047857;
+      --warning: #F59E0B;
+      --warning-dark: #B45309;
+      --purple: #8B5CF6;
+      --purple-dark: #6D28D9;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.2);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --font-main: 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: linear-gradient(180deg, #7DD3FC 0%, #BAE6FD 50%, #DCFCE7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       2. TOP BAR & INDIKATOR KEMAJUAN
+       ========================================================================== */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+
+    .stats-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #FEF3C7;
+      border: 3px solid #F59E0B;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill.player {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      color: #1E3A8A;
+    }
+
+    .progress-wrapper {
+      width: 100%;
+      background: #E2E8F0;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #10B981, #3B82F6);
+      transition: width 0.5s ease;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       3. TOMBOL BESAR RAMAH SENTUH (TOUCH-FRIENDLY)
+       ========================================================================== */
+    .btn {
+      font-family: var(--font-main);
+      font-size: 1.25rem;
+      font-weight: bold;
+      padding: 14px 26px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-primary { background: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary { background: var(--secondary); }
+    .btn-secondary:hover { background: var(--secondary-dark); }
+
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: var(--success-dark); }
+
+    .btn-warning { background: var(--warning); color: #1E293B; }
+    .btn-warning:hover { background: var(--warning-dark); color: #FFF; }
+
+    .btn-purple { background: var(--purple); }
+    .btn-purple:hover { background: var(--purple-dark); }
+
+    .btn-sm {
+      font-size: 1rem;
+      padding: 8px 16px;
+      min-height: 44px;
+      border-radius: 14px;
+    }
+
+    /* ==========================================================================
+       4. CONTAINER UTAMA & LATAR BELAKANG TEMATIK 5 DUNIA
+       ========================================================================== */
+    .main-container {
+      flex: 1;
+      max-width: 1024px;
+      width: 100%;
+      margin: 18px auto;
+      padding: 0 16px 36px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 5px solid #FFFFFF;
+      animation: popIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Tema Latar Per Petualangan */
+    .theme-forest {
+      background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+      border-color: #34D399;
+    }
+    .theme-city {
+      background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+      border-color: #60A5FA;
+    }
+    .theme-garden {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #FBBF24;
+    }
+    .theme-robot {
+      background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%);
+      border-color: #A78BFA;
+    }
+    .theme-grand {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFE4E6 100%);
+      border-color: #FB7185;
+    }
+
+    /* ==========================================================================
+       5. KARAKTER PEMANDU & BALON INSTRUKSI SUARA
+       ========================================================================== */
+    .guide-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #FFFFFF;
+      border: 4px solid #38BDF8;
+      border-radius: 24px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.15);
+    }
+
+    .character-avatar {
+      font-size: 3.6rem;
+      min-width: 78px;
+      height: 78px;
+      background: #E0F2FE;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: bounceSlow 2.2s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .guide-text-wrap {
+      flex: 1;
+    }
+
+    .guide-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #0284C7;
+      margin-bottom: 4px;
+    }
+
+    .guide-instruction {
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.35;
+      color: #0F172A;
+    }
+
+    /* ==========================================================================
+       6. HALAMAN UTAMA (BERANDA) & PETA PETUALANGAN
+       ========================================================================== */
+    .hero-banner {
+      text-align: center;
+      padding: 16px 10px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      color: #D94E1F;
+      text-shadow: 2px 2px 0 #FEF08A;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    .cast-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .cast-card {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 10px 14px;
+      text-align: center;
+      min-width: 115px;
+    }
+
+    .cast-card span {
+      display: block;
+      font-size: 2.5rem;
+    }
+
+    .cast-card small {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    .login-form {
+      max-width: 480px;
+      margin: 0 auto 24px;
+      background: #F0F9FF;
+      padding: 20px;
+      border-radius: 22px;
+      border: 3px dashed #38BDF8;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.2rem;
+      font-family: var(--font-main);
+      border: 3px solid #94A3B8;
+      border-radius: 16px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Peta 5 Petualangan */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .adventure-card {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      text-align: center;
+      border: 4px solid #CBD5E1;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    .adventure-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .adventure-card.completed {
+      border-color: #10B981;
+      background: #ECFDF5;
+    }
+
+    .adv-icon {
+      font-size: 3.2rem;
+      margin-bottom: 8px;
+    }
+
+    .adv-title {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .adv-stars {
+      font-size: 1.4rem;
+      margin: 8px 0 12px;
+    }
+
+    /* ==========================================================================
+       7. ARENA PERMAINAN INTERAKTIF (GRID PILIHAN, BENTUK, BERHITUNG, CODING)
+       ========================================================================== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .choice-tile {
+      background: #FFFFFF;
+      border: 4px solid #CBD5E1;
+      border-radius: 24px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #CBD5E1;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 145px;
+    }
+
+    .choice-tile:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #CBD5E1;
+    }
+
+    .choice-tile.selected {
+      border-color: #3B82F6;
+      background: #EFF6FF;
+      transform: scale(1.03);
+    }
+
+    .choice-tile.correct {
+      border-color: #10B981;
+      background: #D1FAE5;
+      animation: tada 0.5s;
+    }
+
+    .choice-tile.wrong {
+      border-color: #F59E0B;
+      background: #FEF3C7;
+      animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    @keyframes tada {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .tile-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+    }
+
+    .tile-label {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* Area Visual Berhitung (Taman Angka) */
+    .counting-stage {
+      background: #FFFFFF;
+      border: 4px dashed #F59E0B;
+      border-radius: 24px;
+      padding: 20px;
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .count-item {
+      font-size: 3.2rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      padding: 6px;
+      border-radius: 16px;
+    }
+
+    .count-item.tapped {
+      background: #FEF08A;
+      transform: scale(1.15);
+    }
+
+    /* Area Susun Rumah Geometri (Petualangan 2) */
+    .house-canvas {
+      background: #FFFFFF;
+      border: 4px solid #60A5FA;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       8. DUNIA ROBOT CODING (PETUALANGAN 4 & 5)
+       ========================================================================== */
+    .coding-workspace {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .coding-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #DDD6FE;
+      padding: 12px;
+      border-radius: 22px;
+      border: 4px solid #8B5CF6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.06);
+    }
+
+    .grid-cell.obstacle {
+      background: #FEE2E2;
+    }
+
+    .grid-cell.goal {
+      background: #FEF3C7;
+    }
+
+    .command-queue {
+      background: #FFFFFF;
+      border: 3px dashed #8B5CF6;
+      border-radius: 18px;
+      padding: 12px;
+      min-height: 68px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+
+    .cmd-chip {
+      background: #8B5CF6;
+      color: #FFF;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .arrow-pad {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* ==========================================================================
+       9. NAVIGASI BAWAH & UMPAN BALIK POSITIF
+       ========================================================================== */
+    .feedback-banner {
+      text-align: center;
+      padding: 14px;
+      border-radius: 18px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 14px 0;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: popIn 0.3s ease;
+    }
+
+    .feedback-good {
+      background: #D1FAE5;
+      color: #065F46;
+      border: 3px solid #10B981;
+    }
+
+    .feedback-try {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 3px solid #F59E0B;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 3px dashed rgba(0,0,0,0.1);
+    }
+
+    /* ==========================================================================
+       10. SERTIFIKAT PENGHARGAAN DIGITAL
+       ========================================================================== */
+    .certificate-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 10px double #F59E0B;
+      border-radius: 30px;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.25);
+    }
+
+    .cert-badge {
+      font-size: 4.5rem;
+      margin-bottom: 8px;
+    }
+
+    .cert-name {
+      font-size: 2.1rem;
+      color: #B45309;
+      text-decoration: underline;
+      margin: 12px 0;
+    }
+
+    /* ==========================================================================
+       11. HALAMAN KHUSUS GURU (TABEL ASESMEN & EKSPOR CSV)
+       ========================================================================== */
+    .teacher-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .summary-card {
+      background: #F8FAFC;
+      border: 3px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .summary-card h3 {
+      font-size: 1.8rem;
+      color: var(--secondary-dark);
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 16px;
+      border-radius: 16px;
+      border: 2px solid #CBD5E1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    th {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .badge-indikator {
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+    .ind-BSB { background: #D1FAE5; color: #065F46; }
+    .ind-BSH { background: #DBEAFE; color: #1E40AF; }
+    .ind-MB  { background: #FEF3C7; color: #92400E; }
+    .ind-BB  { background: #FEE2E2; color: #991B1B; }
+
+    /* Modal PIN Guru */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER / NAVIGASI ATAS
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="brand-badge">
+      <span>🐰</span>
+      <span>Petualangan TK A</span>
+    </div>
+
+    <div class="stats-pill-group">
+      <div class="stat-pill player" id="displayPlayerBadge">👤 Petualang Cilik</div>
+      <div class="stat-pill">⭐ <span id="displayStars">0</span> / 15</div>
+      <button class="btn btn-secondary btn-sm" onclick="toggleAudio()" id="btnAudioToggle" title="Suara Instruksi">🔊 Suara: ON</button>
+      <button class="btn btn-purple btn-sm" onclick="bukaModalGuru()">👩‍🏫 Ruang Guru</button>
+    </div>
+
+    <div class="progress-wrapper" title="Kemajuan Petualangan">
+      <div class="progress-fill" id="globalProgressBar"></div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ======================================================================
+         LAYAR 0: HALAMAN UTAMA (BERANDA)
+         ====================================================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-banner">
+        <h1 class="hero-title">🌈 PETUALANGAN SERU BERSAMA 🌈</h1>
+        <p class="hero-subtitle">Jelajahi Dunia Warna, Bentuk, Angka, dan Coding untuk TK A</p>
+
+        <div class="cast-row">
+          <div class="cast-card"><span>🐰</span><small>Kiko Kelinci</small></div>
+          <div class="cast-card"><span>🤖</span><small>Bimo Robot</small></div>
+          <div class="cast-card"><span>🦋</span><small>Lala Kupu-Kupu</small></div>
+          <div class="cast-card"><span>🐻</span><small>Boni Beruang</small></div>
+        </div>
+
+        <div class="login-form">
+          <div class="form-group">
+            <label for="inputNamaAnak">📛 Siapa Nama Petualang Cilik?</label>
+            <input type="text" id="inputNamaAnak" class="form-control" placeholder="Contoh: Aisyah / Budi" />
+          </div>
+          <div class="form-group">
+            <label for="inputKelasAnak">🏫 Kelompok / Kelas:</label>
+            <input type="text" id="inputKelasAnak" class="form-control" value="TK A" />
+          </div>
+          <button class="btn btn-primary" style="width: 100%; font-size: 1.4rem;" onclick="mulaiPetualangan()">
+            🚀 MULAI PETUALANGAN
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LAYAR PETA: PILIH 5 PETUALANGAN UTAMA
+         ====================================================================== -->
+    <section id="screen-map" class="screen">
+      <div class="guide-box">
+        <div class="character-avatar">🐰</div>
+        <div class="guide-text-wrap">
+          <div class="guide-name">Kiko si Kelinci</div>
+          <div class="guide-instruction" id="mapInstruction">Halo Petualang! Ayo pilih tempat ajaib yang ingin kita jelajahi!</div>
+        </div>
+        <button class="btn btn-warning btn-sm" onclick="ucapkan(document.getElementById('mapInstruction').innerText)">🔊 Dengar</button>
+      </div>
+
+      <div class="map-grid" id="adventureMapGrid">
+        <!-- Diisi dinamis oleh JS -->
+      </div>
+
+      <div class="nav-footer">
+        <button class="btn btn-secondary" onclick="gantiLayar('screen-home')">⬅️ KEMBALI</button>
+        <button class="btn btn-success" onclick="bukaSertifikat()">🏆 LIHAT SERTIFIKAT & SIMPAN</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LAYAR PERMAINAN AKTIF (PETUALANGAN 1 - 5)
+         ====================================================================== -->
+    <section id="screen-game" class="screen">
+      <div class="guide-box">
+        <div class="character-avatar" id="gameAvatar">🐰</div>
+        <div class="guide-text-wrap">
+          <div class="guide-name" id="gameCharName">Kiko si Kelinci • Misi 1/3</div>
+          <div class="guide-instruction" id="gameInstruction">Instruksi muncul di sini...</div>
+        </div>
+        <button class="btn btn-warning btn-sm" onclick="ulangSuaraSoal()">🔊 Dengar</button>
+      </div>
+
+      <!-- Area Interaktif Dinamis -->
+      <div id="gameStage"></div>
+
+      <!-- Umpan Balik Positif -->
+      <div id="feedbackBanner" class="feedback-banner"></div>
+
+      <!-- Navigasi Wajib: KEMBALI, ULANGI, LANJUT -->
+      <div class="nav-footer">
+        <button class="btn btn-secondary" onclick="kembaliKePeta()">🗺️ KEMBALI KE PETA</button>
+        <button class="btn btn-warning" onclick="ulangiSoalIni()">🔄 ULANGI</button>
+        <button class="btn btn-success" id="btnNextQuestion" onclick="lanjutSoalBerikutnya()" style="display:none;">LANJUT ➡️</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LAYAR SERTIFIKAT PENGHARGAAN DIGITAL
+         ====================================================================== -->
+    <section id="screen-certificate" class="screen">
+      <div class="certificate-box">
+        <div class="cert-badge">🏆🎖️🌟</div>
+        <h2 style="font-size: 1.8rem; color: #D97706;">SERTIFIKAT PENGHARGAAN</h2>
+        <p style="font-size: 1.2rem; margin-top: 8px;">Diberikan dengan bangga kepada:</p>
+        <div class="cert-name" id="certPlayerName">Petualang Cilik</div>
+        <h3 style="font-size: 1.6rem; color: #059669; margin: 10px 0;">"AKU PETUALANG HEBAT!"</h3>
+        <p style="font-size: 1.15rem; margin-bottom: 14px;">
+          Telah berani menjelajahi Dunia Warna, Bentuk, Angka, dan Coding dengan penuh semangat!
+        </p>
+        <div style="font-size: 1.4rem; font-weight: bold; color: #B45309; margin-bottom: 14px;">
+          ⭐ Total Bintang: <span id="certTotalStars">0</span> / 15 ⭐
+        </div>
+        <div id="saveStatusText" style="font-size: 1rem; font-weight: bold; color: #1D4ED8; margin-top: 10px;">
+          ⏳ Menyimpan hasil belajar ke catatan Ibu/Bapak Guru...
+        </div>
+      </div>
+
+      <div class="nav-footer" style="justify-content: center; gap: 16px;">
+        <button class="btn btn-secondary" onclick="kembaliKePeta()">🗺️ KEMBALI KE PETA</button>
+        <button class="btn btn-primary" onclick="resetPermainanBaru()">🔄 MAIN LAGI DARI AWAL</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         LAYAR KHUSUS GURU (ASESMEN & REKAP PERKEMBANGAN)
+         ====================================================================== -->
+    <section id="screen-teacher" class="screen">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <div>
+          <h2 style="color: #1E3A8A;">👩‍🏫 Dashboard Asesmen Perkembangan TK A</h2>
+          <p style="color: #475569;">Indikator: <b>BB</b> (Belum Berkembang), <b>MB</b> (Mulai Berkembang), <b>BSH</b> (Berkembang Sesuai Harapan), <b>BSB</b> (Berkembang Sangat Baik)</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-success btn-sm" onclick="unduhCSV()">📥 Unduh Excel / CSV</button>
+          <button class="btn btn-secondary btn-sm" onclick="kembaliKePeta()">⬅️ Tutup Ruang Guru</button>
+        </div>
+      </div>
+
+      <div class="teacher-summary-grid" id="teacherSummaryGrid">
+        <!-- Ringkasan otomatis -->
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama Anak</th>
+              <th>Kelas</th>
+              <th>Misi Selesai</th>
+              <th>Benar / Coba Lagi</th>
+              <th>Bintang</th>
+              <th>Durasi</th>
+              <th>Warna</th>
+              <th>Bentuk</th>
+              <th>Angka</th>
+              <th>Coding</th>
+              <th>Capaian Akhir</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody">
+            <tr><td colspan="12" style="text-align:center;">Memuat data hasil belajar...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL PIN GURU (PIN DEFAULT: 1234) -->
+  <div id="modalPinGuru" class="modal-overlay">
+    <div class="modal-card">
+      <h3 style="font-size: 1.4rem; margin-bottom: 10px;">🔒 Akses Khusus Guru</h3>
+      <p style="margin-bottom: 14px; color: #475569;">Masukkan PIN Guru untuk melihat rekap penilaian anak (PIN bawaan: <b>1234</b>)</p>
+      <input type="password" id="inputPinGuru" class="form-control" placeholder="PIN (1234)" style="text-align:center; margin-bottom: 14px;" />
+      <div style="display: flex; gap: 10px; justify-content: center;">
+        <button class="btn btn-secondary btn-sm" onclick="tutupModalGuru()">Batal</button>
+        <button class="btn btn-primary btn-sm" onclick="verifikasiPinGuru()">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIKA PERMAINAN, AUDIO, CODING, DAN INTEGRASI SPREADSHEET
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. STATE GLOBAL & DATA ASESMEN
+       ------------------------------------------------------------------------ */
+    const state = {
+      nama: 'Petualang Cilik',
+      kelas: 'TK A',
+      audioOn: true,
+      startTime: Date.now(),
+      currentAdvIndex: 0,
+      currentStepIndex: 0,
+      stepAnswered: false,
+      starsPerAdv: [0, 0, 0, 0, 0], // Maksimal 3 bintang per petualangan (Total 15)
+      completedAdv: [false, false, false, false, false],
+      stats: {
+        benar: 0,
+        salah: 0,
+        warnaBenar: 0, warnaTotal: 0,
+        bentukBenar: 0, bentukTotal: 0,
+        angkaBenar: 0, angkaTotal: 0,
+        codingBenar: 0, codingTotal: 0
+      },
+      // State interaktif per soal
+      multiSelected: [],
+      countTapped: 0,
+      houseParts: { dinding: false, atap: false, pintu: false, jendela: false },
+      robotCommands: [],
+      robotPos: { x: 0, y: 0 }
+    };
+
+    /* ------------------------------------------------------------------------
+       2. WEB AUDIO (EFEK SUARA CERIA) & WEB SPEECH API (SUARA BAHASA INDONESIA)
+       ------------------------------------------------------------------------ */
+    let audioCtx = null;
+
+    function playTone(freq, type = 'sine', duration = 0.2, delay = 0) {
+      if (!state.audioOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxClick() { playTone(520, 'sine', 0.1); }
+    function sfxCorrect() {
+      playTone(523.25, 'triangle', 0.18, 0);
+      playTone(659.25, 'triangle', 0.18, 0.12);
+      playTone(783.99, 'triangle', 0.3, 0.24);
+    }
+    function sfxGentleTry() {
+      playTone(330, 'sine', 0.18, 0);
+      playTone(293.66, 'sine', 0.25, 0.15);
+    }
+    function sfxFanfare() {
+      [523, 659, 783, 1046].forEach((f, i) => playTone(f, 'triangle', 0.25, i * 0.13));
+    }
+
+    function ucapkan(teks) {
+      if (!state.audioOn || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const bersih = teks.replace(/[\u{1F300}-\u{1FAFF}]/gu, '');
+      const utter = new SpeechSynthesisUtterance(bersih);
+      utter.lang = 'id-ID';
+      utter.rate = 0.92; // Sedikit perlahan agar jelas bagi anak 4-5 tahun
+      utter.pitch = 1.15;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleAudio() {
+      state.audioOn = !state.audioOn;
+      document.getElementById('btnAudioToggle').innerText = state.audioOn ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+      if (!state.audioOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    /* ------------------------------------------------------------------------
+       3. KURIKULUM & DATA 5 PETUALANGAN UTAMA (MASING-MASING 3 MISI BERTAHAP)
+       ------------------------------------------------------------------------ */
+    const ADVENTURES = [
+      {
+        id: 'warna',
+        title: '1. Hutan Pelangi',
+        subtitle: 'Mengenal & Mengelompokkan Warna',
+        icon: '🌳',
+        theme: 'theme-forest',
+        charName: 'Kiko si Kelinci',
+        charAvatar: '🐰',
+        domain: 'warna',
+        steps: [
+          {
+            type: 'single',
+            instruction: 'Adik, bantu Kiko menemukan bunga berwarna MERAH!',
+            options: [
+              { emoji: '🌺', label: 'Bunga Merah', color: '#EF4444', correct: true },
+              { emoji: '🌻', label: 'Bunga Kuning', color: '#FACC15', correct: false },
+              { emoji: '🪻', label: 'Bunga Ungu', color: '#8B5CF6', correct: false }
+            ]
+          },
+          {
+            type: 'single',
+            instruction: 'Boni si Beruang suka buah berwarna JINGGA. Mana buah yang berwarna jingga?',
+            options: [
+              { emoji: '🍏', label: 'Apel Hijau', color: '#22C55E', correct: false },
+              { emoji: '🍊', label: 'Jeruk Jingga', color: '#F97316', correct: true },
+              { emoji: '🫐', label: 'Beri Biru', color: '#3B82F6', correct: false }
+            ]
+          },
+          {
+            type: 'multi',
+            targetCount: 2,
+            instruction: 'Ayo kumpulkan 2 benda yang berwarna KUNING!',
+            options: [
+              { emoji: '🍌', label: 'Pisang Kuning', correct: true },
+              { emoji: '🐸', label: 'Katak Hijau', correct: false },
+              { emoji: '⭐', label: 'Bintang Kuning', correct: true },
+              { emoji: '🍇', label: 'Anggur Ungu', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bentuk',
+        title: '2. Kota Bentuk Ajaib',
+        subtitle: 'Mengenal Geometri Sekitar',
+        icon: '🏰',
+        theme: 'theme-city',
+        charName: 'Boni si Beruang',
+        charAvatar: '🐻',
+        domain: 'bentuk',
+        steps: [
+          {
+            type: 'single',
+            instruction: 'Boni mau naik sepeda. Mana bentuk geometri yang mirip RODA?',
+            options: [
+              { svg: 'circle', label: 'Lingkaran', correct: true },
+              { svg: 'triangle', label: 'Segitiga', correct: false },
+              { svg: 'square', label: 'Persegi', correct: false }
+            ]
+          },
+          {
+            type: 'single',
+            instruction: 'Potongan pizza dan atap rumah berbentuk apa ya?',
+            options: [
+              { svg: 'rectangle', label: 'Persegi Panjang', correct: false },
+              { svg: 'triangle', label: 'Segitiga', correct: true },
+              { svg: 'circle', label: 'Lingkaran', correct: false }
+            ]
+          },
+          {
+            type: 'build-house',
+            instruction: 'Ayo susun rumah Boni! Ketuk 4 bentuk geometri untuk membangun rumah.'
+          }
+        ]
+      },
+      {
+        id: 'angka',
+        title: '3. Taman Angka Ceria',
+        subtitle: 'Berhitung Bilangan 1–10',
+        icon: '🌻',
+        theme: 'theme-garden',
+        charName: 'Lala si Kupu-Kupu',
+        charAvatar: '🦋',
+        domain: 'angka',
+        steps: [
+          {
+            type: 'count-select',
+            itemEmoji: '🍎',
+            targetNum: 4,
+            instruction: 'Ayo sentuh apel satu per satu! Ada berapa apel di pohon?',
+            choices: [2, 4, 6]
+          },
+          {
+            type: 'count-select',
+            itemEmoji: '🦋',
+            targetNum: 7,
+            instruction: 'Hitung teman-teman kupu-kupu Lala di taman! Ada berapa?',
+            choices: [5, 7, 9]
+          },
+          {
+            type: 'pick-amount',
+            itemEmoji: '⭐',
+            totalAvailable: 8,
+            targetNum: 5,
+            instruction: 'Lala butuh 5 bintang bersinar. Ayo ketuk tepat 5 bintang!'
+          }
+        ]
+      },
+      {
+        id: 'coding',
+        title: '4. Dunia Robot Coding',
+        subtitle: 'Urutan Arah & Logika Dasar',
+        icon: '🤖',
+        theme: 'theme-robot',
+        charName: 'Bimo si Robot',
+        charAvatar: '🤖',
+        domain: 'coding',
+        steps: [
+          {
+            type: 'robot',
+            gridSize: 4,
+            start: { x: 0, y: 1 },
+            goal: { x: 3, y: 1 },
+            obstacles: [],
+            goalEmoji: '⭐',
+            instruction: 'Bantu robot Bimo mengambil bintang! Tekan panah KANAN 3 kali lalu tekan JALANKAN.'
+          },
+          {
+            type: 'robot',
+            gridSize: 4,
+            start: { x: 0, y: 0 },
+            goal: { x: 2, y: 2 },
+            obstacles: [{ x: 1, y: 0 }],
+            goalEmoji: '🔋',
+            instruction: 'Hati-hati batu merah! Arahkan Bimo turun dan ke kanan menuju baterai.'
+          },
+          {
+            type: 'pattern',
+            instruction: 'Lengkapi pola urutan robot Bimo! Setelah 🔴 🔵 🔴 🔵, apa berikutnya?',
+            sequence: ['🔴', '🔵', '🔴', '🔵', '❓'],
+            options: [
+              { emoji: '🔴', label: 'Lingkaran Merah', correct: true },
+              { emoji: '🟢', label: 'Lingkaran Hijau', correct: false },
+              { emoji: '🟡', label: 'Lingkaran Kuning', correct: false }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'misi-besar',
+        title: '5. Misi Besar Petualang',
+        subtitle: 'Tantangan Gabungan Seru',
+        icon: '👑',
+        theme: 'theme-grand',
+        charName: 'Kiko & Bimo',
+        charAvatar: '👑',
+        domain: 'gabungan',
+        steps: [
+          {
+            type: 'multi',
+            targetCount: 3,
+            instruction: 'Misi 1: Ambil 3 LINGKARAN berwarna MERAH!',
+            options: [
+              { emoji: '🔴', label: 'Lingkaran Merah', correct: true },
+              { emoji: '🟦', label: 'Persegi Biru', correct: false },
+              { emoji: '🔴', label: 'Lingkaran Merah', correct: true },
+              { emoji: '🟡', label: 'Lingkaran Kuning', correct: false },
+              { emoji: '🔴', label: 'Lingkaran Merah', correct: true }
+            ]
+          },
+          {
+            type: 'count-select',
+            itemEmoji: '🔷',
+            targetNum: 6,
+            instruction: 'Misi 2: Hitung ada berapa permata biru ajaib di bawah ini?',
+            choices: [4, 6, 8]
+          },
+          {
+            type: 'robot',
+            gridSize: 4,
+            start: { x: 0, y: 3 },
+            goal: { x: 2, y: 1 },
+            obstacles: [{ x: 0, y: 2 }, { x: 2, y: 3 }],
+            goalEmoji: '🍎',
+            instruction: 'Misi Terakhir: Bantu Bimo menuju keranjang apel segar!'
+          }
+        ]
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       4. NAVIGASI LAYAR & RENDER PETA PETUALANGAN
+       ------------------------------------------------------------------------ */
+    function gantiLayar(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mulaiPetualangan() {
+      sfxClick();
+      const inputNama = document.getElementById('inputNamaAnak').value.trim();
+      const inputKelas = document.getElementById('inputKelasAnak').value.trim();
+      state.nama = inputNama || 'Petualang Cilik';
+      state.kelas = inputKelas || 'TK A';
+      state.startTime = Date.now();
+
+      document.getElementById('displayPlayerBadge').innerText = `👤 ${state.nama} (${state.kelas})`;
+      renderPetaPetualangan();
+      gantiLayar('screen-map');
+      ucapkan(`Halo ${state.nama}! Ayo pilih petualangan seru kita hari ini!`);
+    }
+
+    function renderPetaPetualangan() {
+      const grid = document.getElementById('adventureMapGrid');
+      grid.innerHTML = '';
+
+      ADVENTURES.forEach((adv, idx) => {
+        const stars = state.starsPerAdv[idx];
+        const starStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+        const card = document.createElement('div');
+        card.className = `adventure-card ${state.completedAdv[idx] ? 'completed' : ''}`;
+        card.onclick = () => bukaPetualangan(idx);
+        card.innerHTML = `
+          <div class="adv-icon">${adv.icon}</div>
+          <div class="adv-title">${adv.title}</div>
+          <p style="color:#475569; font-size:0.95rem;">${adv.subtitle}</p>
+          <div class="adv-stars">${starStr}</div>
+          <button class="btn btn-primary btn-sm">${state.completedAdv[idx] ? 'Main Lagi' : 'MULAI'}</button>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateHeaderStats();
+    }
+
+    function updateHeaderStats() {
+      const totalStars = state.starsPerAdv.reduce((a, b) => a + b, 0);
+      document.getElementById('displayStars').innerText = totalStars;
+      const pct = Math.round((totalStars / 15) * 100);
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+    }
+
+    function kembaliKePeta() {
+      sfxClick();
+      renderPetaPetualangan();
+      gantiLayar('screen-map');
+    }
+
+    /* ------------------------------------------------------------------------
+       5. ENGINE PERMAINAN PER LEVEL
+       ------------------------------------------------------------------------ */
+    function bukaPetualangan(advIndex) {
+      sfxClick();
+      state.currentAdvIndex = advIndex;
+      state.currentStepIndex = 0;
+      gantiLayar('screen-game');
+      muatSoalSekarang();
+    }
+
+    function ulangiSoalIni() {
+      sfxClick();
+      muatSoalSekarang();
+    }
+
+    function ulangSuaraSoal() {
+      const adv = ADVENTURES[state.currentAdvIndex];
+      const step = adv.steps[state.currentStepIndex];
+      ucapkan(step.instruction);
+    }
+
+    function muatSoalSekarang() {
+      const adv = ADVENTURES[state.currentAdvIndex];
+      const step = adv.steps[state.currentStepIndex];
+      const screenGame = document.getElementById('screen-game');
+
+      // Terapkan tema warna dunia
+      screenGame.className = `screen active ${adv.theme}`;
+      document.getElementById('gameAvatar').innerText = adv.charAvatar;
+      document.getElementById('gameCharName').innerText = `${adv.charName} • ${adv.title} (${state.currentStepIndex + 1}/3)`;
+      document.getElementById('gameInstruction').innerText = step.instruction;
+
+      // Reset status soal
+      state.stepAnswered = false;
+      state.multiSelected = [];
+      state.countTapped = 0;
+      state.houseParts = { dinding: false, atap: false, pintu: false, jendela: false };
+      state.robotCommands = [];
+
+      const fb = document.getElementById('feedbackBanner');
+      fb.className = 'feedback-banner';
+      fb.innerText = '';
+      document.getElementById('btnNextQuestion').style.display = 'none';
+
+      const stage = document.getElementById('gameStage');
+      stage.innerHTML = '';
+
+      // Render sesuai tipe aktivitas
+      if (step.type === 'single' || step.type === 'pattern') {
+        renderSingleChoice(stage, step);
+      } else if (step.type === 'multi') {
+        renderMultiChoice(stage, step);
+      } else if (step.type === 'build-house') {
+        renderBuildHouse(stage, step);
+      } else if (step.type === 'count-select') {
+        renderCountSelect(stage, step);
+      } else if (step.type === 'pick-amount') {
+        renderPickAmount(stage, step);
+      } else if (step.type === 'robot') {
+        renderRobotCoding(stage, step);
+      }
+
+      ucapkan(step.instruction);
+    }
+
+    /* --- HELPER SVG BENTUK GEOMETRI --- */
+    function getShapeSVG(shapeName) {
+      if (shapeName === 'circle') {
+        return `<svg width="84" height="84" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#EF4444" stroke="#991B1B" stroke-width="5"/></svg>`;
+      }
+      if (shapeName === 'triangle') {
+        return `<svg width="84" height="84" viewBox="0 0 100 100"><polygon points="50,10 92,88 8,88" fill="#F59E0B" stroke="#92400E" stroke-width="5"/></svg>`;
+      }
+      if (shapeName === 'square') {
+        return `<svg width="84" height="84" viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="6" fill="#3B82F6" stroke="#1E40AF" stroke-width="5"/></svg>`;
+      }
+      if (shapeName === 'rectangle') {
+        return `<svg width="110" height="84" viewBox="0 0 130 100"><rect x="10" y="24" width="110" height="52" rx="6" fill="#10B981" stroke="#065F46" stroke-width="5"/></svg>`;
+      }
+      return '';
+    }
+
+    /* --- TIPE A: PILIHAN TUNGGAL / POLA --- */
+    function renderSingleChoice(stage, step) {
+      if (step.sequence) {
+        const seqDiv = document.createElement('div');
+        seqDiv.className = 'counting-stage';
+        seqDiv.style.minHeight = '90px';
+        seqDiv.innerHTML = step.sequence.map(s => `<span style="font-size:3rem;">${s}</span>`).join(' ');
+        stage.appendChild(seqDiv);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      step.options.forEach((opt) => {
+        const tile = document.createElement('div');
+        tile.className = 'choice-tile';
+        const visual = opt.svg ? getShapeSVG(opt.svg) : `<div class="tile-emoji">${opt.emoji}</div>`;
+        tile.innerHTML = `${visual}<div class="tile-label">${opt.label}</div>`;
+
+        tile.onclick = () => {
+          if (state.stepAnswered) return;
+          if (opt.correct) {
+            tile.classList.add('correct');
+            berhasilJawab('Hebat sekali! Pilihanmu tepat sekali! 🌟');
+          } else {
+            tile.classList.add('wrong');
+            cobaLagiJawab('Wah hampir tepat! Ayo coba pilih gambar yang lain ya!');
+          }
+        };
+        grid.appendChild(tile);
+      });
+
+      stage.appendChild(grid);
+    }
+
+    /* --- TIPE B: MENGELOMPOKKAN / MEMILIH LEBIH DARI SATU --- */
+    function renderMultiChoice(stage, step) {
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      step.options.forEach((opt, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'choice-tile';
+        tile.innerHTML = `<div class="tile-emoji">${opt.emoji}</div><div class="tile-label">${opt.label}</div>`;
+
+        tile.onclick = () => {
+          if (state.stepAnswered) return;
+          if (!opt.correct) {
+            tile.classList.add('wrong');
+            cobaLagiJawab('Bukan yang itu sayang, ayo cari warna/bentuk yang diminta!');
+            return;
+          }
+          if (!state.multiSelected.includes(idx)) {
+            sfxClick();
+            state.multiSelected.push(idx);
+            tile.classList.add('correct');
+            if (state.multiSelected.length >= step.targetCount) {
+              berhasilJawab(`Pintar! Kamu berhasil mengumpulkan ${step.targetCount} benda! 🎉`);
+            } else {
+              ucapkan(`Bagus! Kurang ${step.targetCount - state.multiSelected.length} lagi!`);
+            }
+          }
+        };
+        grid.appendChild(tile);
+      });
+
+      stage.appendChild(grid);
+    }
+
+    /* --- TIPE C: MENYUSUN RUMAH DARI BENTUK GEOMETRI (PETUALANGAN 2) --- */
+    function renderBuildHouse(stage) {
+      const canvas = document.createElement('div');
+      canvas.className = 'house-canvas';
+      canvas.innerHTML = `
+        <svg id="houseSvg" width="240" height="210" viewBox="0 0 240 210">
+          <!-- Bayangan panduan tipis -->
+          <polygon id="part-atap" points="120,15 35,85 205,85" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
+          <rect id="part-dinding" x="50" y="85" width="140" height="110" fill="#F1F5F9" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
+          <rect id="part-pintu" x="103" y="135" width="34" height="60" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
+          <circle id="part-jendela" cx="120" cy="58" r="14" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
+        </svg>
+        <p style="font-size:1rem; color:#475569; margin-top:6px;">Ketuk tombol bentuk di bawah untuk mewarnai bagian rumah!</p>
+      `;
+      stage.appendChild(canvas);
+
+      const parts = [
+        { key: 'atap', label: '🔺 Segitiga (Atap)', color: '#EF4444' },
+        { key: 'dinding', label: '🟦 Persegi (Dinding)', color: '#FACC15' },
+        { key: 'pintu', label: '🟩 Persegi Panjang (Pintu)', color: '#3B82F6' },
+        { key: 'jendela', label: '🔴 Lingkaran (Jendela)', color: '#38BDF8' }
+      ];
+
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+
+      parts.forEach(p => {
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-secondary';
+        btn.innerText = p.label;
+        btn.onclick = () => {
+          if (state.stepAnswered) return;
+          sfxClick();
+          state.houseParts[p.key] = true;
+          const el = document.getElementById(`part-${p.key}`);
+          el.setAttribute('fill', p.color);
+          el.removeAttribute('stroke-dasharray');
+          btn.disabled = true;
+          btn.style.opacity = '0.6';
+
+          if (Object.values(state.houseParts).every(Boolean)) {
+            berhasilJawab('Wah, rumah geometri Boni sudah jadi dan sangat indah! 🏠✨');
+          }
+        };
+        grid.appendChild(btn);
+      });
+
+      stage.appendChild(grid);
+    }
+
+    /* --- TIPE D: BERHITUNG BENDA & PILIH ANGKA (PETUALANGAN 3) --- */
+    function renderCountSelect(stage, step) {
+      const box = document.createElement('div');
+      box.className = 'counting-stage';
+
+      for (let i = 1; i <= step.targetNum; i++) {
+        const item = document.createElement('div');
+        item.className = 'count-item';
+        item.innerText = step.itemEmoji;
+        item.onclick = () => {
+          if (!item.classList.contains('tapped')) {
+            item.classList.add('tapped');
+            state.countTapped++;
+            sfxClick();
+            ucapkan(String(state.countTapped));
+          }
+        };
+        box.appendChild(item);
+      }
+      stage.appendChild(box);
+
+      const grid = document.createElement('div');
+      grid.className = 'options-grid';
+      step.choices.forEach(num => {
+        const tile = document.createElement('div');
+        tile.className = 'choice-tile';
+        tile.innerHTML = `<div style="font-size:3.5rem; font-weight:bold; color:#D97706;">${num}</div><div class="tile-label">Angka ${num}</div>`;
+        tile.onclick = () => {
+          if (state.stepAnswered) return;
+          if (num === step.targetNum) {
+            tile.classList.add('correct');
+            berhasilJawab(`Benar! Jumlahnya ada ${step.targetNum}! Kamu jago berhitung! 🎉`);
+          } else {
+            tile.classList.add('wrong');
+            cobaLagiJawab('Ayo sentuh dan hitung lagi bendanya pelan-pelan ya!');
+          }
+        };
+        grid.appendChild(tile);
+      });
+      stage.appendChild(grid);
+    }
+
+    /* --- TIPE E: MENGAMBIL BENDA SESUAI ANGKA --- */
+    function renderPickAmount(stage, step) {
+      const counterInfo = document.createElement('div');
+      counterInfo.style.cssText = 'text-align:center; font-size:1.5rem; font-weight:bold; margin-bottom:10px; color:#B45309;';
+      counterInfo.innerText = `Bintang terpilih: 0 / ${step.targetNum}`;
+      stage.appendChild(counterInfo);
+
+      const box = document.createElement('div');
+      box.className = 'counting-stage';
+
+      for (let i = 0; i < step.totalAvailable; i++) {
+        const item = document.createElement('div');
+        item.className = 'count-item';
+        item.innerText = step.itemEmoji;
+        item.onclick = () => {
+          if (state.stepAnswered) return;
+          if (item.classList.contains('tapped')) {
+            item.classList.remove('tapped');
+            state.countTapped--;
+          } else {
+            item.classList.add('tapped');
+            state.countTapped++;
+            sfxClick();
+            ucapkan(String(state.countTapped));
+          }
+          counterInfo.innerText = `Bintang terpilih: ${state.countTapped} / ${step.targetNum}`;
+        };
+        box.appendChild(item);
+      }
+      stage.appendChild(box);
+
+      const checkBtn = document.createElement('button');
+      checkBtn.className = 'btn btn-primary';
+      checkBtn.style.width = '100%';
+      checkBtn.innerText = '✅ PERIKSA JUMLAH BINTANG';
+      checkBtn.onclick = () => {
+        if (state.stepAnswered) return;
+        if (state.countTapped === step.targetNum) {
+          berhasilJawab(`Tepat sekali! Kamu mengambil ${step.targetNum} bintang! ⭐`);
+        } else {
+          cobaLagiJawab(`Sekarang ada ${state.countTapped} bintang. Kita butuh ${step.targetNum} bintang ya!`);
+        }
+      };
+      stage.appendChild(checkBtn);
+    }
+
+    /* --- TIPE F: DUNIA ROBOT CODING (PETUALANGAN 4 & 5) --- */
+    function renderRobotCoding(stage, step) {
+      state.robotPos = { ...step.start };
+      state.robotCommands = [];
+
+      const workspace = document.createElement('div');
+      workspace.className = 'coding-workspace';
+
+      // Papan Grid 4x4
+      const boardWrap = document.createElement('div');
+      boardWrap.innerHTML = `<div class="grid-board" id="robotGridBoard"></div>`;
+      workspace.appendChild(boardWrap);
+
+      // Panel Tombol Arah Besar
+      const ctrlWrap = document.createElement('div');
+      ctrlWrap.innerHTML = `
+        <div style="font-weight:bold; font-size:1.1rem; margin-bottom:6px;">1. Susun Langkah Robot Bimo:</div>
+        <div class="arrow-pad">
+          <button class="btn btn-secondary" onclick="tambahPerintahRobot('UP')">⬆️ ATAS</button>
+          <button class="btn btn-secondary" onclick="tambahPerintahRobot('DOWN')">⬇️ BAWAH</button>
+          <button class="btn btn-secondary" onclick="tambahPerintahRobot('LEFT')">⬅️ KIRI</button>
+          <button class="btn btn-secondary" onclick="tambahPerintahRobot('RIGHT')">➡️ KANAN</button>
+        </div>
+        <div style="font-weight:bold; font-size:1.05rem;">Urutan Perintahmu:</div>
+        <div class="command-queue" id="robotCmdQueue">Belum ada langkah...</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-success" style="flex:1;" onclick="jalankanRobot()">▶️ JALANKAN</button>
+          <button class="btn btn-warning" onclick="hapusPerintahRobot()">🗑️ HAPUS</button>
+        </div>
+      `;
+      workspace.appendChild(ctrlWrap);
+      stage.appendChild(workspace);
+
+      gambarGridRobot(step);
+    }
+
+    function gambarGridRobot(step) {
+      const board = document.getElementById('robotGridBoard');
+      if (!board) return;
+      board.innerHTML = '';
+
+      for (let y = 0; y < step.gridSize; y++) {
+        for (let x = 0; x < step.gridSize; x++) {
+          const cell = document.createElement('div');
+          cell.className = 'grid-cell';
+
+          const isObs = step.obstacles.some(o => o.x === x && o.y === y);
+          const isGoal = step.goal.x === x && step.goal.y === y;
+          const isRobot = state.robotPos.x === x && state.robotPos.y === y;
+
+          if (isObs) {
+            cell.classList.add('obstacle');
+            cell.innerText = '🪨';
+          } else if (isGoal) {
+            cell.classList.add('goal');
+            cell.innerText = isRobot ? '🥳' : step.goalEmoji;
+          } else if (isRobot) {
+            cell.innerText = '🤖';
+          }
+          board.appendChild(cell);
+        }
+      }
+    }
+
+    function tambahPerintahRobot(dir) {
+      if (state.stepAnswered || state.robotCommands.length >= 8) return;
+      sfxClick();
+      state.robotCommands.push(dir);
+      renderAntreanPerintah();
+    }
+
+    function hapusPerintahRobot() {
+      if (state.stepAnswered) return;
+      sfxClick();
+      const step = ADVENTURES[state.currentAdvIndex].steps[state.currentStepIndex];
+      state.robotCommands = [];
+      state.robotPos = { ...step.start };
+      renderAntreanPerintah();
+      gambarGridRobot(step);
+    }
+
+    function renderAntreanPerintah() {
+      const q = document.getElementById('robotCmdQueue');
+      if (!q) return;
+      if (state.robotCommands.length === 0) {
+        q.innerText = 'Belum ada langkah...';
+        return;
+      }
+      const icons = { UP: '⬆️', DOWN: '⬇️', LEFT: '⬅️', RIGHT: '➡️' };
+      q.innerHTML = state.robotCommands.map(c => `<span class="cmd-chip">${icons[c]}</span>`).join('');
+    }
+
+    function jalankanRobot() {
+      if (state.stepAnswered || state.robotCommands.length === 0) return;
+      const step = ADVENTURES[state.currentAdvIndex].steps[state.currentStepIndex];
+      state.robotPos = { ...step.start };
+      gambarGridRobot(step);
+
+      let i = 0;
+      const timer = setInterval(() => {
+        if (i >= state.robotCommands.length) {
+          clearInterval(timer);
+          if (state.robotPos.x === step.goal.x && state.robotPos.y === step.goal.y) {
+            berhasilJawab('Yeay! Robot Bimo berhasil sampai tujuan! Kamu programmer cilik hebat! 🤖🌟');
+          } else {
+            cobaLagiJawab('Bimo belum sampai tujuan. Tekan HAPUS lalu susun ulang arahnya ya!');
+          }
+          return;
+        }
+
+        const cmd = state.robotCommands[i];
+        let nx = state.robotPos.x;
+        let ny = state.robotPos.y;
+        if (cmd === 'UP') ny--;
+        if (cmd === 'DOWN') ny++;
+        if (cmd === 'LEFT') nx--;
+        if (cmd === 'RIGHT') nx++;
+
+        // Cek batas papan & rintangan
+        const hitWall = nx < 0 || ny < 0 || nx >= step.gridSize || ny >= step.gridSize;
+        const hitObs = step.obstacles.some(o => o.x === nx && o.y === ny);
+
+        if (hitWall || hitObs) {
+          clearInterval(timer);
+          cobaLagiJawab('Ups, ada batu penghalang! Ayo tekan HAPUS dan coba belok ke arah lain!');
+          return;
+        }
+
+        sfxClick();
+        state.robotPos = { x: nx, y: ny };
+        gambarGridRobot(step);
+        i++;
+      }, 450);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. PENILAIAN OTOMATIS & UMPAN BALIK POSITIF
+       ------------------------------------------------------------------------ */
+    function catatSkorDomain(isBenar) {
+      const domain = ADVENTURES[state.currentAdvIndex].domain;
+      if (isBenar) {
+        state.stats.benar++;
+        if (domain === 'warna' || domain === 'gabungan') { state.stats.warnaBenar++; state.stats.warnaTotal++; }
+        if (domain === 'bentuk' || domain === 'gabungan') { state.stats.bentukBenar++; state.stats.bentukTotal++; }
+        if (domain === 'angka' || domain === 'gabungan') { state.stats.angkaBenar++; state.stats.angkaTotal++; }
+        if (domain === 'coding' || domain === 'gabungan') { state.stats.codingBenar++; state.stats.codingTotal++; }
+      } else {
+        state.stats.salah++;
+        if (domain === 'warna') state.stats.warnaTotal++;
+        if (domain === 'bentuk') state.stats.bentukTotal++;
+        if (domain === 'angka') state.stats.angkaTotal++;
+        if (domain === 'coding') state.stats.codingTotal++;
+      }
+    }
+
+    function berhasilJawab(pesan) {
+      state.stepAnswered = true;
+      sfxCorrect();
+      catatSkorDomain(true);
+
+      // Tambah bintang untuk petualangan ini (maksimal 3)
+      const advIdx = state.currentAdvIndex;
+      if (state.starsPerAdv[advIdx] < state.currentStepIndex + 1) {
+        state.starsPerAdv[advIdx] = state.currentStepIndex + 1;
+      }
+      if (state.currentStepIndex === 2) {
+        state.completedAdv[advIdx] = true;
+      }
+      updateHeaderStats();
+
+      const fb = document.getElementById('feedbackBanner');
+      fb.className = 'feedback-banner feedback-good show';
+      fb.innerText = pesan;
+      ucapkan(pesan);
+
+      const btnNext = document.getElementById('btnNextQuestion');
+      btnNext.style.display = 'inline-flex';
+      btnNext.innerText = state.currentStepIndex < 2 ? 'LANJUT MISI BERIKUTNYA ➡️' : 'SELESAI PETUALANGAN 🌟';
+    }
+
+    function cobaLagiJawab(pesan) {
+      sfxGentleTry();
+      catatSkorDomain(false);
+      const fb = document.getElementById('feedbackBanner');
+      fb.className = 'feedback-banner feedback-try show';
+      fb.innerText = pesan;
+      ucapkan(pesan);
+    }
+
+    function lanjutSoalBerikutnya() {
+      sfxClick();
+      if (state.currentStepIndex < 2) {
+        state.currentStepIndex++;
+        muatSoalSekarang();
+      } else {
+        // Selesai 1 petualangan penuh
+        const semuaSelesai = state.completedAdv.every(Boolean);
+        if (semuaSelesai) {
+          bukaSertifikat();
+        } else {
+          kembaliKePeta();
+          ucapkan('Hebat! Satu petualangan selesai! Ayo pilih petualangan berikutnya!');
+        }
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       7. PERHITUNGAN INDIKATOR PAUD (BB, MB, BSH, BSB) & SERTIFIKAT
+       ------------------------------------------------------------------------ */
+    function hitungIndikator(benar, total) {
+      if (total === 0) return 'MB';
+      const rasio = benar / total;
+      if (rasio >= 0.85) return 'BSB';
+      if (rasio >= 0.65) return 'BSH';
+      if (rasio >= 0.40) return 'MB';
+      return 'BB';
+    }
+
+    function bukaSertifikat() {
+      sfxFanfare();
+      gantiLayar('screen-certificate');
+
+      const totalStars = state.starsPerAdv.reduce((a, b) => a + b, 0);
+      const durasiDetik = Math.max(10, Math.round((Date.now() - state.startTime) / 1000));
+      const misiSelesaiList = ADVENTURES.filter((_, i) => state.completedAdv[i]).map(a => a.title).join(', ') || 'Eksplorasi Awal';
+
+      const indWarna = hitungIndikator(state.stats.warnaBenar, state.stats.warnaTotal);
+      const indBentuk = hitungIndikator(state.stats.bentukBenar, state.stats.bentukTotal);
+      const indAngka = hitungIndikator(state.stats.angkaBenar, state.stats.angkaTotal);
+      const indCoding = hitungIndikator(state.stats.codingBenar, state.stats.codingTotal);
+
+      let predikat = 'Berkembang Sesuai Harapan (BSH)';
+      if (totalStars >= 13) predikat = 'Berkembang Sangat Baik (BSB)';
+      else if (totalStars >= 8) predikat = 'Berkembang Sesuai Harapan (BSH)';
+      else if (totalStars >= 4) predikat = 'Mulai Berkembang (MB)';
+      else predikat = 'Belum Berkembang (BB)';
+
+      document.getElementById('certPlayerName').innerText = `${state.nama} (${state.kelas})`;
+      document.getElementById('certTotalStars').innerText = totalStars;
+      ucapkan(`Selamat ${state.nama}! Kamu mendapatkan penghargaan Aku Petualang Hebat!`);
+
+      const payload = {
+        nama: state.nama,
+        kelas: state.kelas,
+        petualangan: misiSelesaiList,
+        benar: state.stats.benar,
+        salah: state.stats.salah,
+        bintang: totalStars,
+        durasi: durasiDetik,
+        capaianWarna: indWarna,
+        capaianBentuk: indBentuk,
+        capaianAngka: indAngka,
+        capaianCoding: indCoding,
+        predikatAkhir: predikat
+      };
+
+      simpanKeSpreadsheet(payload);
+    }
+
+    function resetPermainanBaru() {
+      sfxClick();
+      state.starsPerAdv = [0, 0, 0, 0, 0];
+      state.completedAdv = [false, false, false, false, false];
+      state.stats = {
+        benar: 0, salah: 0,
+        warnaBenar: 0, warnaTotal: 0,
+        bentukBenar: 0, bentukTotal: 0,
+        angkaBenar: 0, angkaTotal: 0,
+        codingBenar: 0, codingTotal: 0
+      };
+      state.startTime = Date.now();
+      updateHeaderStats();
+      gantiLayar('screen-home');
+    }
+
+    /* ------------------------------------------------------------------------
+       8. KONEKSI GOOGLE APPS SCRIPT & LOCAL BACKUP UNTUK HALAMAN GURU
+       ------------------------------------------------------------------------ */
+    function simpanKeSpreadsheet(payload) {
+      const statusEl = document.getElementById('saveStatusText');
+
+      // Simpan cadangan lokal di browser
+      const localLogs = JSON.parse(localStorage.getItem('tk_a_rekap_belajar') || '[]');
+      localLogs.unshift({
+        ...payload,
+        tanggal: new Date().toISOString().slice(0, 10)
+      });
+      localStorage.setItem('tk_a_rekap_belajar', JSON.stringify(localLogs));
+
+      // Kirim ke Google Sheets jika berjalan di lingkungan Google Apps Script
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            statusEl.innerText = '✅ Hasil belajar otomatis tersimpan di Google Spreadsheet Guru!';
+            statusEl.style.color = '#059669';
+          })
+          .withFailureHandler((err) => {
+            statusEl.innerText = '⚠️ Tersimpan di perangkat ini (Offline Mode).';
+            statusEl.style.color = '#B45309';
+          })
+          .simpanHasilBelajar(payload);
+      } else {
+        statusEl.innerText = '✅ Hasil belajar tersimpan di browser (Hubungkan ke Apps Script untuk sinkronisasi cloud).';
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       9. HALAMAN KHUSUS GURU (PIN, TABEL, RINGKASAN, UNDUH CSV/EXCEL)
+       ------------------------------------------------------------------------ */
+    let dataGuruCache = [];
+
+    function bukaModalGuru() {
+      sfxClick();
+      document.getElementById('inputPinGuru').value = '';
+      document.getElementById('modalPinGuru').classList.add('active');
+    }
+
+    function tutupModalGuru() {
+      document.getElementById('modalPinGuru').classList.remove('active');
+    }
+
+    function verifikasiPinGuru() {
+      const pin = document.getElementById('inputPinGuru').value.trim();
+      if (pin === '1234') {
+        tutupModalGuru();
+        muatDashboardGuru();
+      } else {
+        alert('PIN salah! PIN bawaan guru adalah 1234.');
+      }
+    }
+
+    function muatDashboardGuru() {
+      gantiLayar('screen-teacher');
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;">⏳ Mengambil data dari Google Spreadsheet...</td></tr>';
+
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler((res) => {
+            dataGuruCache = res.data || [];
+            renderTabelGuru(dataGuruCache);
+          })
+          .withFailureHandler(() => {
+            dataGuruCache = JSON.parse(localStorage.getItem('tk_a_rekap_belajar') || '[]');
+            renderTabelGuru(dataGuruCache);
+          })
+          .ambilDataGuru();
+      } else {
+        dataGuruCache = JSON.parse(localStorage.getItem('tk_a_rekap_belajar') || '[]');
+        renderTabelGuru(dataGuruCache);
+      }
+    }
+
+    function renderTabelGuru(records) {
+      const summaryGrid = document.getElementById('teacherSummaryGrid');
+      const tbody = document.getElementById('teacherTableBody');
+
+      const totalAnak = records.length;
+      const rataBintang = totalAnak ? (records.reduce((s, r) => s + Number(r.bintang || 0), 0) / totalAnak).toFixed(1) : 0;
+      const jumlahBSB = records.filter(r => String(r.predikatAkhir).includes('BSB')).length;
+
+      summaryGrid.innerHTML = `
+        <div class="summary-card"><h3>${totalAnak}</h3><p>Total Sesi Bermain</p></div>
+        <div class="summary-card"><h3>⭐ ${rataBintang}</h3><p>Rata-Rata Bintang (Maks 15)</p></div>
+        <div class="summary-card"><h3>${jumlahBSB}</h3><p>Capaian BSB</p></div>
+      `;
+
+      if (!records.length) {
+        tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;">Belum ada catatan permainan. Ajak anak bermain terlebih dahulu!</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = records.map(r => `
+        <tr>
+          <td>${r.tanggal || '-'}</td>
+          <td><b>${r.nama}</b></td>
+          <td>${r.kelas}</td>
+          <td>${r.petualangan}</td>
+          <td>✅ ${r.benar} / 🔄 ${r.salah}</td>
+          <td>⭐ ${r.bintang}</td>
+          <td>${r.durasi} dtk</td>
+          <td><span class="badge-indikator ind-${r.capaianWarna}">${r.capaianWarna}</span></td>
+          <td><span class="badge-indikator ind-${r.capaianBentuk}">${r.capaianBentuk}</span></td>
+          <td><span class="badge-indikator ind-${r.capaianAngka}">${r.capaianAngka}</span></td>
+          <td><span class="badge-indikator ind-${r.capaianCoding}">${r.capaianCoding}</span></td>
+          <td>${r.predikatAkhir}</td>
+        </tr>
+      `).join('');
+    }
+
+    function unduhCSV() {
+      if (!dataGuruCache.length) {
+        alert('Belum ada data untuk diunduh.');
+        return;
+      }
+      const headers = ['Tanggal', 'Nama_Anak', 'Kelas', 'Petualangan_Selesai', 'Benar', 'Coba_Lagi', 'Bintang', 'Durasi_Detik', 'Warna', 'Bentuk', 'Angka', 'Coding', 'Predikat_Akhir'];
+      const rows = dataGuruCache.map(r => [
+        r.tanggal, `"${r.nama}"`, `"${r.kelas}"`, `"${r.petualangan}"`,
+        r.benar, r.salah, r.bintang, r.durasi,
+        r.capaianWarna, r.capaianBentuk, r.capaianAngka, r.capaianCoding, `"${r.predikatAkhir}"`
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Rekap_Belajar_TK_A_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
